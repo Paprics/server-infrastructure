@@ -1,0 +1,27 @@
+services:
+  caddy:
+    image: caddy:2.11.4-alpine
+    container_name: edge_caddy
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+
+    volumes:
+      # Конфигурация хранится в Git.
+      - ./conf:/etc/caddy:ro
+
+      # Сертификаты, ключи и runtime state хранятся вне Git checkout.
+      - /srv/data/caddy/data:/data
+      - /srv/data/caddy/config:/config
+
+    networks:
+      - proxy
+
+
+networks:
+  proxy:
+    external: true
+    name: proxy

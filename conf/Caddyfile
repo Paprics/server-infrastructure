@@ -1,0 +1,5 @@
+peekdrop.xyz, www.peekdrop.xyz {
+    reverse_proxy peekdrop-nginx:80 {
+        header_up X-Real-IP {remote_host}
+    }
+}
