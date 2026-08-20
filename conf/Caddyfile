@@ -3,3 +3,9 @@ peekdrop.xyz, www.peekdrop.xyz {
         header_up X-Real-IP {remote_host}
     }
 }
+
+flingon.xyz, www.flingon.xyz {
+    reverse_proxy flingon-nginx:80 {
+        header_up X-Real-IP {remote_host}
+    }
+}
